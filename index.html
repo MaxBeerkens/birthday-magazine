@@ -88,6 +88,8 @@
   .t-row b{display:block;font-family:'Bodoni Moda',serif;font-size:calc(var(--w)*.045);letter-spacing:0;text-transform:none;color:#111;margin-top:4px}
   .reveal-btn{margin-top:8%;font:600 calc(var(--w)*.028) 'Inter';letter-spacing:.25em;text-transform:uppercase;color:#111;background:#d9c7a0;border:0;padding:14px 22px;border-radius:99px;cursor:pointer}
   .final.show .reveal-btn{display:none}
+  .more{margin-top:7%;font:600 calc(var(--w)*.024) 'Inter';letter-spacing:.3em;text-transform:uppercase;color:#d9c7a0;opacity:0;transition:opacity .6s 1.2s}
+  .final.show .more{opacity:1;animation:pulse 2s 1.8s infinite}
 
   .hint{display:none;color:#aaa;font:600 11px 'Inter';letter-spacing:.3em;text-transform:uppercase;animation:pulse 2s infinite}
   @keyframes pulse{50%{opacity:.35}}
@@ -165,7 +167,17 @@
       <div class="tag">Voor jou</div>
     </div>
 
-    <!-- final page (bottom of stack) -->
+    <!-- after the ticket: Antwerp photos (bottom of stack) -->
+    <div class="leaf" style="z-index:0">
+      <div class="face front dark">
+        <div class="ph" style="left:4%;top:5%;width:86%;--r:-4deg"><span class="tape"></span><img src="img/p24.webp" alt="" style="aspect-ratio:3/2;object-position:50% 60%"></div>
+        <div class="ph" style="right:4%;top:50%;width:80%;--r:5deg"><span class="tape"></span><img src="img/p25.webp" alt="" style="aspect-ratio:16/10;object-position:50% 55%"></div>
+        <div class="label" style="left:6%;bottom:4%;color:#aaa">No. 09</div>
+      </div>
+      <div class="face back"></div>
+    </div>
+
+    <!-- ticket page -->
     <div class="leaf" style="z-index:1">
       <div class="face front final" id="final">
         <div class="page">
@@ -184,8 +196,10 @@
               
             </div>
           </div>
+          <div class="more">Blader verder ›</div>
         </div>
       </div>
+      <div class="face back"></div>
     </div>
 
     <div class="leaf">
@@ -315,9 +329,9 @@
       l.style.transform = f ? 'rotateY(-178deg)' : `translateZ(${-(i-cur)*2}px)`;
       l.style.visibility = (i>cur+1 || i<cur-1) ? 'hidden' : 'visible';
     });
-    if(!wrapped) document.getElementById('hint').textContent = cur===flippable ? 'Tik op de knop' : 'Tik om te bladeren';
+    if(!wrapped) document.getElementById('hint').textContent = leaves[cur].querySelector('#final') ? 'Tik op de knop' : 'Tik om te bladeren';
   }
-  function next(){ if(wrapped)return; if(cur<flippable){cur++;render();} }
+  function next(){ if(wrapped)return; const fin=leaves[cur].querySelector('#final'); if(fin&&!fin.classList.contains('show'))return; if(cur<flippable){cur++;render();} }
   function prev(){ if(wrapped)return; if(cur>0){cur--;render();} }
   leaves.forEach((l,i)=>l.addEventListener('click',e=>{ if(e.target.closest('button'))return; i===cur?next():prev(); }));
   document.getElementById('next').onclick=next; document.getElementById('prev').onclick=prev;
